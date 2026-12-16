@@ -12,6 +12,222 @@ const root = path.resolve(__dirname, '..');
 const binary = process.env.N8N_BINARY;
 assert.ok(binary, 'Set N8N_BINARY to an installed n8n 2.49.7 executable');
 const cases = [
+	['Health', { resource: 'account', operation: 'health' }, 'GET', '/health', {}],
+	[
+		'Meta page',
+		{
+			resource: 'meta',
+			operation: 'getPageAds',
+			pageId: '123456789012',
+			options: { adId: '111, 222', waitSeconds: 15, headless: false },
+		},
+		'GET',
+		'/facebook/pages/123456789012/ads',
+		{ ad_id: ['111', '222'], wait_seconds: '15', headless: 'false' },
+	],
+	[
+		'Instagram reels',
+		{
+			resource: 'instagram',
+			operation: 'getProfileReels',
+			username: 'example',
+			limit: 48,
+			options: { cursor: 'q+/=', maxAge: 300, country: 'GB' },
+		},
+		'GET',
+		'/instagram/profiles/example',
+		{ include: 'reels', limit: '48', cursor: 'q+/=', max_age: '300', country: 'GB' },
+	],
+	[
+		'Instagram comments',
+		{
+			resource: 'instagram',
+			operation: 'getComments',
+			target: 'Dg123',
+			commentsLimit: 100,
+			options: {},
+		},
+		'GET',
+		'/instagram/posts',
+		{ target: 'Dg123', include: 'comments', comments_limit: '100' },
+	],
+	[
+		'Reddit search',
+		{
+			resource: 'reddit',
+			operation: 'search',
+			q: 'founder & CEO',
+			sort: 'comments',
+			limit: 25,
+			options: { subreddit: 'SaaS' },
+		},
+		'GET',
+		'/reddit/search',
+		{ q: 'founder & CEO', sort: 'comments', limit: '25', subreddit: 'SaaS' },
+	],
+	[
+		'Reddit feed',
+		{
+			resource: 'reddit',
+			operation: 'getSubredditPosts',
+			subreddit: 'SaaS',
+			sort: 'new',
+			limit: 100,
+		},
+		'GET',
+		'/reddit/r/SaaS/posts',
+		{ sort: 'new', limit: '100' },
+	],
+	[
+		'Reddit thread',
+		{ resource: 'reddit', operation: 'getPost', target: '1k0ni6s', sort: 'best', commentLimit: 0 },
+		'GET',
+		'/reddit/posts',
+		{ target: '1k0ni6s', sort: 'best', comment_limit: '0' },
+	],
+	[
+		'HN stories',
+		{ resource: 'hackerNews', operation: 'getStories', feed: 'ask', page: 2, limit: 10 },
+		'GET',
+		'/hackernews/stories',
+		{ feed: 'ask', page: '2', limit: '10' },
+	],
+	[
+		'HN story',
+		{ resource: 'hackerNews', operation: 'getStory', id: '12345678' },
+		'GET',
+		'/hackernews/story',
+		{ id: '12345678' },
+	],
+	[
+		'HN comments',
+		{ resource: 'hackerNews', operation: 'getComments', id: '12345678', limit: 20 },
+		'GET',
+		'/hackernews/story/comments',
+		{ id: '12345678', limit: '20' },
+	],
+	[
+		'HN profile',
+		{ resource: 'hackerNews', operation: 'getProfile', username: 'pg' },
+		'GET',
+		'/hackernews/profile',
+		{ username: 'pg' },
+	],
+	[
+		'HN search',
+		{ resource: 'hackerNews', operation: 'search', q: 'Vexqo', page: 50, limit: 100 },
+		'GET',
+		'/hackernews/search',
+		{ q: 'Vexqo', page: '50', limit: '100' },
+	],
+	[
+		'PH launches',
+		{ resource: 'productHunt', operation: 'getLaunches', limit: 10 },
+		'GET',
+		'/producthunt/launches',
+		{ limit: '10' },
+	],
+	[
+		'PH leaderboard',
+		{
+			resource: 'productHunt',
+			operation: 'getLeaderboard',
+			period: 'weekly',
+			limit: 50,
+			options: { date: '2026-12-10' },
+		},
+		'GET',
+		'/producthunt/leaderboard',
+		{ period: 'weekly', limit: '50', date: '2026-12-10' },
+	],
+	[
+		'PH product',
+		{ resource: 'productHunt', operation: 'getProduct', target: 'clipjack' },
+		'GET',
+		'/producthunt/product',
+		{ target: 'clipjack' },
+	],
+	[
+		'PH comments',
+		{ resource: 'productHunt', operation: 'getComments', target: 'clipjack', limit: 30 },
+		'GET',
+		'/producthunt/product/comments',
+		{ target: 'clipjack', limit: '30' },
+	],
+	[
+		'PH topic',
+		{ resource: 'productHunt', operation: 'getTopic', topic: 'developer-tools', limit: 15 },
+		'GET',
+		'/producthunt/topic',
+		{ topic: 'developer-tools', limit: '15' },
+	],
+	[
+		'Trends',
+		{
+			resource: 'googleTrends',
+			operation: 'search',
+			q: 'n8n,Make',
+			options: {
+				geo: 'DE',
+				date: 'today 3-m',
+				category: 0,
+				property: 'youtube',
+				tz: -120,
+				hl: 'de-DE',
+				include: 'interest_over_time,related_topics',
+			},
+		},
+		'GET',
+		'/google-trends/search',
+		{
+			q: 'n8n,Make',
+			geo: 'DE',
+			date: 'today 3-m',
+			category: '0',
+			property: 'youtube',
+			tz: '-120',
+			hl: 'de-DE',
+			include: 'interest_over_time,related_topics',
+		},
+	],
+	[
+		'Perplexity',
+		{
+			resource: 'perplexity',
+			operation: 'search',
+			q: 'What is n8n?',
+			mode: 'pro',
+			options: { country: 'gb', language: 'en-GB', timezone: 'Europe/London' },
+		},
+		'GET',
+		'/perplexity/search',
+		{ q: 'What is n8n?', mode: 'pro', country: 'gb', language: 'en-GB', timezone: 'Europe/London' },
+	],
+	[
+		'Shop search',
+		{
+			resource: 'tiktokShop',
+			operation: 'search',
+			q: 'jersey',
+			limit: 15,
+			options: { country: 'us', maxAge: 60 },
+		},
+		'GET',
+		'/tiktok/shop/search',
+		{ q: 'jersey', limit: '15', country: 'us', max_age: '60' },
+	],
+	[
+		'Shop product',
+		{
+			resource: 'tiktokShop',
+			operation: 'getProduct',
+			target: 'https://shop.tiktok.com/us/pdp/example/1732392553475772776',
+			options: { maxAge: 0 },
+		},
+		'GET',
+		'/tiktok/shop/products',
+		{ target: 'https://shop.tiktok.com/us/pdp/example/1732392553475772776', max_age: '0' },
+	],
 	['Account', { resource: 'account', operation: 'get' }, 'GET', '/account', {}],
 	[
 		'Ebay search',
@@ -41,11 +257,11 @@ const cases = [
 			resource: 'ebay',
 			operation: 'getListing',
 			listingId: '123456789012',
-			options: { mode: 'auto', includeHtml: false },
+			options: { mode: 'auto', includeHtml: false, headless: true },
 		},
 		'GET',
 		'/ebay/listings/123456789012',
-		{ mode: 'auto', include_html: 'false' },
+		{ mode: 'auto', include_html: 'false', headless: 'true' },
 	],
 	[
 		'Meta keyword',
@@ -95,11 +311,11 @@ const cases = [
 			operation: 'getAd',
 			adId: '987654321012',
 			view: 'raw',
-			options: { includeCreativeAssets: true },
+			options: { includeCreativeAssets: true, headless: false },
 		},
 		'GET',
 		'/facebook/ads/987654321012',
-		{ view: 'raw', include_creative_assets: 'true' },
+		{ view: 'raw', include_creative_assets: 'true', headless: 'false' },
 	],
 	[
 		'TikTok post',
@@ -154,8 +370,8 @@ const cases = [
 			options: {},
 		},
 		'GET',
-		'/instagram/profiles/example/posts',
-		{ limit: '5' },
+		'/instagram/profiles/example',
+		{ include: 'posts', limit: '5' },
 	],
 	[
 		'Shopify',
@@ -195,7 +411,14 @@ const cases = [
 		const call = {
 			method: req.method,
 			path: url.pathname,
-			query: Object.fromEntries(url.searchParams),
+			query: Object.fromEntries(
+				[...url.searchParams.keys()].map((k) => [
+					k,
+					url.searchParams.getAll(k).length === 1
+						? url.searchParams.get(k)
+						: url.searchParams.getAll(k),
+				]),
+			),
 			body: data ? JSON.parse(data) : {},
 			auth: req.headers['x-api-key'],
 		};
@@ -208,9 +431,14 @@ const cases = [
 			return res.end(JSON.stringify({ error: 'fixture HTTP failure' }));
 		}
 		res.writeHead(200, { 'content-type': 'application/json' });
+		if (url.searchParams.get('target') === 'noComments')
+			return res.end(JSON.stringify({ post: {}, parts: { comments: 'unavailable' } }));
 		res.end(
 			JSON.stringify({
 				fixture: true,
+				items: [{ id: 'one' }, { id: 'two' }],
+				products: [{ id: 'one' }, { id: 'two' }],
+				comments: { comments: [{ id: 'one' }, { id: 'two' }] },
 				source: { name: 'fixture' },
 				collection: { partial: true },
 				metering: { credits_used: 1 },
@@ -350,54 +578,38 @@ const cases = [
 			assert.deepEqual(output[0].json.metering, { credits_used: 1 });
 		}
 		console.log(
-			'PASS 12 operations, keyword/advertiser branching, encoded queries, JSON bodies, credentials and full responses',
+			'PASS 33 operations, keyword/advertiser branching, encoded queries, JSON bodies, credentials and full responses',
 		);
+		const splitCases = cases
+			.filter(([name]) =>
+				/^(HN |PH |Instagram (reels|posts|comments)|Meta keyword|Ebay search|Shop search|Reddit (search|feed))/.test(
+					name,
+				),
+			)
+			.map(([name, params]) => [name, { ...params, output: 'items' }]);
+		assert.equal(splitCases.length, 18);
 		const split = await run('vexqo-split', [
+			...splitCases,
 			[
-				'Meta items',
-				{
-					resource: 'meta',
-					operation: 'search',
-					searchBy: 'keyword',
-					q: 'split',
-					country: 'ALL',
-					limit: 30,
-					view: 'compact',
-					options: {},
-					output: 'items',
-				},
-			],
-			[
-				'Ebay items',
-				{
-					resource: 'ebay',
-					operation: 'search',
-					q: 'split',
-					page: 1,
-					perPage: 60,
-					options: {},
-					output: 'items',
-				},
-			],
-			[
-				'Instagram items',
+				'Unavailable',
 				{
 					resource: 'instagram',
-					operation: 'getProfilePosts',
-					username: 'example',
-					limit: 12,
+					operation: 'getComments',
+					target: 'noComments',
+					commentsLimit: 25,
 					options: {},
 					output: 'items',
 				},
 			],
 		]);
 		const splitData = JSON.parse(split.out.slice(split.out.indexOf('{\n')).trim());
-		for (const name of ['Meta items', 'Ebay items', 'Instagram items'])
+		assert.deepEqual(splitData.data.resultData.runData.Unavailable[0].data.main[0], []);
+		for (const [name] of splitCases)
 			assert.deepEqual(
 				splitData.data.resultData.runData[name][0].data.main[0].map((i) => i.json),
 				[{ id: 'one' }, { id: 'two' }],
 			);
-		console.log('PASS per-result output for all three search/preview operations');
+		console.log('PASS per-result output for 18 operations');
 		for (const status of [401, 429]) {
 			const failure = await run(
 				'vexqo-http-' + status,

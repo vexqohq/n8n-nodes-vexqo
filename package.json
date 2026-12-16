@@ -1,7 +1,7 @@
 {
 	"name": "n8n-nodes-vexqo",
-	"version": "0.1.2",
-	"description": "Vexqo public ads, social posts and ecommerce data for n8n",
+	"version": "0.2.0",
+	"description": "Vexqo creator, community, search, product and advertising research for n8n",
 	"license": "MIT",
 	"homepage": "https://vexqo.dev",
 	"keywords": [
@@ -11,7 +11,12 @@
 		"shopify",
 		"ebay",
 		"tiktok",
-		"instagram"
+		"instagram",
+		"reddit",
+		"google-trends",
+		"perplexity",
+		"hacker-news",
+		"product-hunt"
 	],
 	"author": {
 		"name": "Miguel Dias",
