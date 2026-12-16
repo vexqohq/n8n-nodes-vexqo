@@ -79,7 +79,7 @@ See [RELEASING.md](RELEASING.md) for publishing setup.
 
 - [API docs](https://docs.vexqo.dev)
 - [Example workflows](https://vexqo.dev/n8n-workflows/)
-- [Issues](https://github.com/m3k3r1/n8n-nodes-vexqo/issues)
+- [Issues](https://github.com/vexqohq/n8n-nodes-vexqo/issues)
 - [Changelog](CHANGELOG.md)
 
 MIT licensed. [n8n](https://n8n.io) is a [fair-code licensed](https://docs.n8n.io/sustainable-use-license/) workflow automation platform.

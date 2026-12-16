@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2 — 2026-12-16
+
+- Point the npm repository, issue tracker and node documentation links to the VexqoHQ organization.
+
 ## 0.1.1 — 2026-11-26
 
 - Add 12 operations for Meta ads, eBay, TikTok, Instagram, Shopify, product research and account details.

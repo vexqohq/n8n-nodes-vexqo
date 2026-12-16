@@ -1,6 +1,6 @@
 {
 	"name": "n8n-nodes-vexqo",
-	"version": "0.1.1",
+	"version": "0.1.2",
 	"description": "Vexqo public ads, social posts and ecommerce data for n8n",
 	"license": "MIT",
 	"homepage": "https://vexqo.dev",
@@ -20,7 +20,7 @@
 	},
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/m3k3r1/n8n-nodes-vexqo.git"
+		"url": "git+https://github.com/vexqohq/n8n-nodes-vexqo.git"
 	},
 	"scripts": {
 		"build": "n8n-node build",
@@ -56,7 +56,7 @@
 		"n8n-workflow": "*"
 	},
 	"bugs": {
-		"url": "https://github.com/m3k3r1/n8n-nodes-vexqo/issues"
+		"url": "https://github.com/vexqohq/n8n-nodes-vexqo/issues"
 	},
 	"engines": {
 		"node": ">=22.16"

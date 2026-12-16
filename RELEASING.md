@@ -8,7 +8,7 @@ The maintainer needs a verified npm account with 2FA and ownership of `n8n-nodes
 
 Configure an npm trusted publisher:
 
-- GitHub owner: `m3k3r1`
+- GitHub owner: `vexqohq`
 - Repository: `n8n-nodes-vexqo`
 - Workflow: `publish.yml`
 - Environment: leave blank
